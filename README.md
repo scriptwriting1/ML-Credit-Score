@@ -1,35 +1,36 @@
-# Classificação de Score de Crédito com Machine Learning
+# Classificação de Score de Crédito
 
-Este projeto utiliza algoritmos de classificação para prever o score de crédito de clientes baseando-se em seu histórico e comportamento financeiro.
+Este projeto usa Machine Learning para prever o score de crédito de clientes. O objetivo é classificar novos perfis (Poor, Standard ou Good) com base no histórico financeiro e comportamento de pagamento.
 
-## 📋 Descrição do Projeto
-O objetivo é automatizar o processo de análise de crédito, classificando novos clientes em categorias (Poor, Standard, Good) utilizando modelos de Machine Learning treinados com dados históricos.
+## Como o projeto funciona
+A ideia principal foi criar um modelo de classificação capaz de automatizar a análise de crédito. 
 
-## 🛠️ Tecnologias Utilizadas
-*   **Python 3.x**
-*   **Pandas**: Manipulação e análise de dados.
-*   **Scikit-learn**: Implementação dos modelos de Machine Learning (`RandomForestClassifier`, `KNeighborsClassifier`) e pré-processamento (`LabelEncoder`).
+No arquivo `main.py`, você encontra todo o fluxo em um único script, ideal para uma visão rápida do processo. Já na pasta `ia_classificacao`, o código está dividido em etapas: uma para o treino e avaliação do modelo e outra focada apenas em rodar as previsões para novos dados.
 
-## 📁 Estrutura do Projeto
-*   `database/`: Contém os arquivos CSV com os dados dos clientes.
-*   `ia_classificacao/`:
-    *   `treinar_modelo.py`: Script para treinar os modelos e avaliar a acurácia.
-    *   `prever_clientes.py`: Script que aplica o modelo treinado para classificar novos clientes.
-*   `main.py`: Versão consolidada do processo de ML.
+## O que foi utilizado
+*   **Python 3**
+*   **Pandas**: Para carregar e organizar as bases de dados.
+*   **Scikit-learn**: Para o processamento dos dados (LabelEncoder) e os modelos de classificação (Random Forest e KNN).
 
-## 🚀 Como Executar
-1. Instale as dependências:
+## Estrutura de arquivos
+*   `database/`: Bases de dados em CSV.
+*   `ia_classificacao/`: Scripts separados para treino e previsão.
+*   `main.py`: Versão completa do código em um só arquivo.
+*   `requirements.txt`: Lista das bibliotecas necessárias.
+
+## Como rodar
+1. Instale as bibliotecas:
    ```bash
-   pip install pandas scikit-learn
+   pip install -r requirements.txt
    ```
-2. Para treinar e ver a performance dos modelos:
+2. Para treinar o modelo e ver os resultados de acurácia:
    ```bash
    python ia_classificacao/treinar_modelo.py
    ```
-3. Para prever o score de novos clientes:
+3. Para classificar os novos clientes:
    ```bash
    python ia_classificacao/prever_clientes.py
    ```
 
-## 📊 Resultados
-O modelo **Random Forest** apresentou a melhor performance durante os testes, sendo o escolhido para as previsões finais.
+## Resultado
+Nos testes realizados, o algoritmo **Random Forest** entregou a melhor acurácia e foi o escolhido para gerar as previsões finais da base de novos clientes.
